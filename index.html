@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THIRAN English Diagnostic Assessment | English Teachers Hub Theni</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;}
+body{margin:0;padding:24px 12px;background:#EFE9D8;font-family:'Mulish',Arial,sans-serif;color:#2B2B2B;}
+#q{max-width:680px;margin:0 auto;background:#FBF7EE;border:1px solid #E7DEC8;border-radius:14px;overflow:hidden;line-height:1.55;}
+#q h1,#q h2,#q h3{font-family:'Playfair Display',Georgia,serif;margin:0;}
+/* Hero */
+#q .hero{background:#1B2A4A;color:#FBF7EE;padding:26px 22px 20px;text-align:center;border-bottom:4px solid #C9A227;}
+#q .hero h1{font-size:22px;font-weight:800;}
+#q .hero p{margin:6px 0 0;font-size:13px;color:#E3C97A;font-weight:600;letter-spacing:.5px;text-transform:uppercase;}
+/* Progress */
+#q .track{display:flex;justify-content:center;gap:10px;padding:16px 18px 4px;}
+#q .dot{width:30px;height:30px;border-radius:50%;background:#E7DEC8;color:#8A7F63;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;transition:all .3s;}
+#q .dot.done{background:#C9A227;color:#1B2A4A;transform:scale(1.08);}
+#q .intro{padding:4px 22px 18px;text-align:center;font-size:13.5px;color:#5A5240;}
+/* Name bar */
+#q .namebar{display:flex;gap:8px;padding:0 16px 18px;flex-wrap:wrap;}
+#q .namebar input{flex:1;min-width:130px;padding:9px 12px;border:1.5px solid #D8CFA9;border-radius:8px;font-family:'Mulish',sans-serif;font-size:13.5px;background:#fff;}
+#q .namebar input:focus{outline:none;border-color:#C9A227;}
+/* Part cards */
+#q .part{margin:0 16px 16px;background:#fff;border:1px solid #ECE4CC;border-radius:12px;padding:18px 18px 20px;}
+#q .part-head{display:flex;align-items:center;gap:10px;margin-bottom:4px;}
+#q .badge{background:#1B2A4A;color:#E3C97A;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;font-size:15px;flex-shrink:0;}
+#q .part h2{font-size:17px;color:#1B2A4A;}
+#q .marks{font-size:11px;color:#A9A089;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-left:auto;white-space:nowrap;}
+#q .note{font-size:12.5px;color:#8A7F63;font-style:italic;margin:6px 0 14px;}
+#q .sublabel{font-size:13px;font-weight:700;color:#1B2A4A;margin:14px 0 8px;}
+/* ---- PART A: Letter listen & identify ---- */
+#q .lq-grid{display:flex;flex-wrap:wrap;gap:10px;}
+#q .lq-card{background:#FBF7EE;border:1.5px solid #ECE4CC;border-radius:12px;padding:14px 10px 10px;flex:1 1 120px;min-width:110px;text-align:center;}
+#q .lq-card.correct{border-color:#2F6F4E;background:#EAF5EE;}
+#q .lq-card.wrong{border-color:#B3461C;background:#FBE6DC;}
+#q .lq-play{background:#fff;border:1.5px solid #C9A227;color:#9C7E12;border-radius:20px;padding:6px 14px;font-size:12.5px;font-weight:700;cursor:pointer;margin-bottom:10px;width:100%;}
+#q .lq-play:hover{background:#C9A227;color:#fff;}
+#q .lq-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;}
+#q .lq-opt{border:2px solid #D8CFA9;background:#fff;border-radius:8px;padding:10px 4px;font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#1B2A4A;cursor:pointer;transition:all .15s;}
+#q .lq-opt:hover:not(:disabled){border-color:#C9A227;background:#FBF0CF;}
+#q .lq-opt.lq-correct{border-color:#2F6F4E;background:#E3F0E7;color:#2F6F4E;}
+#q .lq-opt.lq-wrong{border-color:#B3461C;background:#FBE6DC;color:#B3461C;}
+#q .lq-fb{font-size:11px;font-weight:700;text-align:center;min-height:14px;}
+#q .lq-fb.ok{color:#2F6F4E;}
+#q .lq-fb.no{color:#B3461C;}
+/* ---- PART A: Word voice cards ---- */
+#q .wgrid{display:flex;flex-wrap:wrap;gap:10px;}
+#q .wcard{background:#FBF7EE;border:1.5px solid #ECE4CC;border-radius:10px;padding:12px;flex:1 1 130px;min-width:120px;text-align:center;transition:border-color .3s,background .3s;}
+#q .wcard.scored{border-color:#2F6F4E;background:#EAF5EE;}
+#q .wcard .wtext{font-family:'Playfair Display',serif;font-weight:700;font-size:18px;color:#1B2A4A;margin-bottom:8px;}
+#q .wcard .wmark{font-size:13px;font-weight:800;color:#2F6F4E;display:none;margin-bottom:4px;}
+#q .wcard.scored .wmark{display:block;}
+#q .speak-btn{background:#fff;border:1.5px solid #2F6F4E;color:#2F6F4E;border-radius:20px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer;}
+#q .speak-btn:hover{background:#2F6F4E;color:#fff;}
+#q .speak-btn.listening{background:#B3461C;border-color:#B3461C;color:#fff;}
+#q .speak-btn:disabled{opacity:.5;cursor:wait;}
+#q .vfb{font-size:11px;font-weight:700;margin-top:5px;min-height:14px;}
+#q .vfb.ok{color:#2F6F4E;}
+#q .vfb.no{color:#B3461C;}
+/* Firefox fallback checkbox */
+#q .ff-check{display:flex;align-items:center;justify-content:center;gap:5px;font-size:11.5px;color:#5A5240;margin-top:6px;}
+#q .ff-check input{accent-color:#2F6F4E;width:14px;height:14px;}
+/* ---- PART A: Picture matching ---- */
+#q .match-wrap{display:flex;gap:18px;margin-top:6px;flex-wrap:wrap;justify-content:center;}
+#q .match-col{display:flex;flex-direction:column;gap:8px;flex:1;min-width:130px;}
+#q .mbtn{border:1.5px solid #D8CFA9;background:#fff;border-radius:9px;padding:10px;font-size:14px;font-weight:700;cursor:pointer;color:#1B2A4A;font-family:'Mulish',sans-serif;transition:all .2s;}
+#q .mbtn.emoji{font-size:24px;padding:8px;}
+#q .mbtn.selected{border-color:#C9A227;background:#FBF0CF;}
+#q .mbtn.mcorrect{border-color:#2F6F4E;background:#E3F0E7;color:#2F6F4E;cursor:default;}
+#q .mbtn.mwrong{border-color:#B3461C;background:#FBE6DC;}
+/* ---- PART B: Sentence cards ---- */
+#q .scard{background:#FBF7EE;border:1.5px solid #ECE4CC;border-radius:10px;padding:12px 14px;margin-bottom:10px;transition:border-color .3s,background .3s;}
+#q .scard.scored{border-color:#2F6F4E;background:#EAF5EE;}
+#q .scard .stext{font-size:14px;color:#2B2B2B;margin-bottom:8px;line-height:1.5;}
+#q .scard .srow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+#q .scard .smark{font-size:13px;font-weight:800;color:#2F6F4E;display:none;}
+#q .scard.scored .smark{display:block;}
+/* ---- PART C ---- */
+#q .passage{background:#FBF7EE;border-left:4px solid #C9A227;padding:12px 14px;font-size:14px;border-radius:0 8px 8px 0;margin-bottom:14px;}
+#q .qline{margin-bottom:12px;}
+#q .qline label{display:block;font-size:13.5px;font-weight:700;color:#1B2A4A;margin-bottom:5px;}
+#q .qline input{width:100%;padding:9px 12px;border:1.5px solid #D8CFA9;border-radius:8px;font-family:'Mulish',sans-serif;font-size:14px;background:#fff;}
+#q .qline input:focus{outline:none;border-color:#C9A227;}
+#q .cfb{font-size:12px;font-weight:700;margin-top:4px;display:none;}
+#q .cfb.ok{color:#2F6F4E;display:block;}
+#q .cfb.no{color:#B3461C;display:block;}
+/* ---- PART D ---- */
+#q .wgrid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
+#q .wgrid2 input{padding:9px 10px;border:1.5px solid #D8CFA9;border-radius:8px;font-size:13.5px;font-family:'Mulish',sans-serif;}
+#q .wgrid2 input:focus{outline:none;border-color:#C9A227;}
+#q .wsrow{margin-bottom:10px;}
+#q .wsrow input{width:100%;padding:9px 10px;border:1.5px solid #D8CFA9;border-radius:8px 8px 0 0;font-size:13.5px;font-family:'Mulish',sans-serif;}
+#q .wsrow input:focus{outline:none;border-color:#C9A227;}
+#q .checkbtn{background:#1B2A4A;color:#E3C97A;border:none;width:100%;padding:6px;font-size:12px;font-weight:700;cursor:pointer;border-radius:0 0 8px 8px;font-family:'Mulish',sans-serif;}
+#q .checkbtn:hover{background:#2a3f6a;}
+#q .checkbtn:disabled{opacity:.6;cursor:wait;}
+#q .wsfb{font-size:12px;padding:7px 10px;border-radius:0 0 8px 8px;background:#FBF7EE;border:1px solid #ECE4CC;border-top:none;display:none;}
+#q .wsfb.show{display:block;}
+/* ---- Submit & Result ---- */
+#q .cta-wrap{text-align:center;padding:6px 22px 24px;}
+#q .cta{background:#C9A227;color:#1B2A4A;border:none;border-radius:30px;padding:14px 34px;font-size:15px;font-weight:800;font-family:'Mulish',sans-serif;cursor:pointer;box-shadow:0 4px 0 #9C7E12;}
+#q .cta:active{transform:translateY(2px);box-shadow:0 2px 0 #9C7E12;}
+#q .result{display:none;margin:0 16px 22px;background:#1B2A4A;border-radius:14px;padding:26px 20px;text-align:center;color:#FBF7EE;}
+#q .result .remoji{font-size:54px;line-height:1;margin-bottom:8px;}
+#q .result h3{color:#E3C97A;font-size:20px;margin-bottom:4px;}
+#q .result .rscore{font-size:15px;font-weight:700;color:#fff;margin-bottom:10px;}
+#q .result .rstage{display:inline-block;background:#C9A227;color:#1B2A4A;font-weight:800;font-size:13px;padding:6px 16px;border-radius:20px;margin-bottom:12px;}
+#q .result .rmsg{font-size:13.5px;color:#D8CFA9;max-width:420px;margin:0 auto;}
+#q .result .rpdflabel{font-size:11.5px;color:#B7AE91;margin-top:14px;}
+#q .pdf-btn{margin-top:14px;background:#C9A227;border:none;color:#1B2A4A;border-radius:24px;padding:11px 26px;font-size:13.5px;font-weight:800;cursor:pointer;font-family:'Mulish',sans-serif;}
+#q .pdf-btn:hover{background:#E3C97A;}
+#q .pdf-btn:disabled{opacity:.6;cursor:wait;}
+#q .footer{background:#1B2A4A;color:#C9A227;text-align:center;font-size:11.5px;padding:14px 18px;font-weight:600;}
+#q .footer a{color:#E3C97A;text-decoration:none;}
+@media(max-width:420px){#q .wgrid2{grid-template-columns:1fr;} #q .lq-opts{grid-template-columns:1fr 1fr;}}
+@media(prefers-reduced-motion:reduce){#q *{transition:none!important;}}
+</style>
+</head>
+<body>
+<div id="q">
+
+<div class="hero">
+  <h1>THIRAN English Diagnostic Assessment</h1>
+  <p>2026&ndash;27 &middot; English Teachers Hub Theni</p>
+</div>
+
+<div class="track">
+  <div class="dot" data-dot="A">A</div>
+  <div class="dot" data-dot="B">B</div>
+  <div class="dot" data-dot="C">C</div>
+  <div class="dot" data-dot="D">D</div>
+</div>
+<p class="intro">Complete all four parts. Speak clearly when you see the microphone!</p>
+
+<div class="namebar">
+  <input type="text" id="eq-name" placeholder="Student name">
+  <input type="text" id="eq-class" placeholder="Class &amp; Section">
+  <input type="text" id="eq-school" placeholder="School name">
+</div>
+
+<!-- PART A -->
+<div class="part" id="partA">
+  <div class="part-head"><div class="badge">A</div><h2>Letter &amp; Word Recognition</h2><span class="marks">5 Marks</span></div>
+  <p class="note">Section 1: Tap Play Sound &mdash; listen and pick the correct letter. Section 2: Tap the mic and say the word aloud. Section 3: Match the word to the picture.</p>
+
+  <div class="sublabel">&#128266; Listen and identify the letter</div>
+  <div class="lq-grid" id="lq-grid"></div>
+
+  <div class="sublabel">&#127908; Say the word aloud</div>
+  <div class="wgrid" id="word-grid"></div>
+
+  <div class="sublabel">Match the word with the picture</div>
+  <div class="match-wrap">
+    <div class="match-col" id="match-words"></div>
+    <div class="match-col" id="match-emojis"></div>
+  </div>
+</div>
+
+<!-- PART B -->
+<div class="part" id="partB">
+  <div class="part-head"><div class="badge">B</div><h2>Sentence Reading</h2><span class="marks">5 Marks</span></div>
+  <p class="note">Tap the mic and read each sentence aloud. If you pronounce it correctly, the mark is added automatically.</p>
+  <div id="sent-grid"></div>
+</div>
+
+<!-- PART C -->
+<div class="part" id="partC">
+  <div class="part-head"><div class="badge">C</div><h2>Reading Comprehension</h2><span class="marks">5 Marks</span></div>
+  <div class="passage">Ravi has a pet dog. Its name is Tommy. Tommy likes milk and biscuits. Ravi plays with Tommy every evening.</div>
+  <div id="comp-grid"></div>
+</div>
+
+<!-- PART D -->
+<div class="part" id="partD">
+  <div class="part-head"><div class="badge">D</div><h2>Writing Skill</h2><span class="marks">5 Marks</span></div>
+  <div class="sublabel">Write any FIVE English words</div>
+  <div class="wgrid2" id="five-words"></div>
+  <div class="sublabel">Write THREE simple sentences about yourself</div>
+  <div id="three-sents"></div>
+</div>
+
+<div class="cta-wrap">
+  <button class="cta" id="eq-calc" type="button">&#128202; See My Reading Level</button>
+</div>
+
+<div class="result" id="eq-result">
+  <div class="remoji" id="r-emoji">&#127793;</div>
+  <h3 id="r-name">Great job!</h3>
+  <div class="rscore" id="r-score">Score: 0 / 20</div>
+  <div class="rstage" id="r-stage">Beginner</div>
+  <p class="rmsg" id="r-msg"></p>
+  <button class="pdf-btn" id="eq-pdf" type="button">&#11015;&#65039; Download Full Report (PDF)</button>
+  <p class="rpdflabel">Full question-by-question test paper report.</p>
+</div>
+
+<div class="footer">
+  T.S. Ramachandran, ELT, GHSS Erasakkanayakanur, Theni District &middot;
+  <a href="https://englishteacherhub.blogspot.com" target="_blank">englishteacherhub.blogspot.com</a>
+</div>
+</div><!-- #q -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function(){
+  var root = document.getElementById('q');
+  if(!root) return;
+
+  /* ===== TTS ===== */
+  var ttsOK = ('speechSynthesis' in window);
+  function speak(text){
+    if(!ttsOK) return;
+    try{
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.rate = 0.85; u.pitch = 1; u.lang = 'en-IN';
+      window.speechSynthesis.speak(u);
+    }catch(e){}
+  }
+
+  /* ===== VOICE RECOGNITION ===== */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var voiceOK = !!SR;
+
+  function normalise(t){
+    return t.toLowerCase()
+      .replace(/everyday/g,'every day').replace(/gonna/g,'going to')
+      .replace(/[^a-z\s]/g,' ').replace(/\s+/g,' ').trim();
+  }
+
+  /* onMatch called with true/false when recognition finishes */
+  function listenAndScore(targetText, micBtn, vfbEl, onMatch){
+    if(!voiceOK) return;
+    var rec = new SR();
+    rec.lang = 'en-IN'; rec.maxAlternatives = 5; rec.interimResults = false;
+    var gotResult = false;
+    micBtn.classList.add('listening');
+    micBtn.innerHTML = '&#9679; Listening&hellip;';
+    micBtn.disabled = true;
+    vfbEl.className = 'vfb'; vfbEl.textContent = '';
+    rec.onresult = function(e){
+      gotResult = true;
+      var alts = [];
+      for(var i=0;i<e.results[0].length;i++) alts.push(e.results[0][i].transcript);
+      var heardRaw = normalise(alts.join(' '));
+      var heardWords = heardRaw.split(' ').filter(Boolean);
+      var targetNorm = normalise(targetText);
+      var targetWords = targetNorm.split(' ').filter(Boolean);
+      var matched = 0;
+      targetWords.forEach(function(w){ if(heardWords.indexOf(w)!==-1) matched++; });
+      var ratio = targetWords.length ? matched/targetWords.length : 0;
+      var ok = ratio >= 0.6 || heardRaw.indexOf(targetNorm.split(' ')[0]) !== -1;
+      if(ok){
+        vfbEl.className = 'vfb ok'; vfbEl.textContent = '\u2713 Well pronounced!';
+        onMatch(true);
+      } else {
+        vfbEl.className = 'vfb no';
+        vfbEl.textContent = 'I heard: "' + heardWords.join(' ') + '" \u2014 try again';
+        onMatch(false);
+      }
+    };
+    rec.onerror = function(){
+      gotResult = true;
+      vfbEl.className = 'vfb no'; vfbEl.textContent = 'Could not hear \u2014 try again';
+      onMatch(false);
+    };
+    rec.onend = function(){
+      if(!gotResult){
+        vfbEl.className = 'vfb no';
+        vfbEl.textContent = 'Nothing heard \u2014 speak a bit louder and try again';
+        onMatch(false);
+      }
+      micBtn.classList.remove('listening');
+      micBtn.innerHTML = '&#127908; Try again';
+      micBtn.disabled = false;
+    };
+    rec.start();
+  }
+
+  function el(tag, cls, html){
+    var e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(html !== undefined) e.innerHTML = html;
+    return e;
+  }
+
+  /* ============================================================
+     PART A — Section 1: Listen & Identify Letters (MCQ, hidden letter)
+     Scoring: 5 letters x 0.4 = 2 marks
+  ============================================================ */
+  var letterQs = [
+    {answer:'A', options:['A','B','C','D']},
+    {answer:'M', options:['N','M','W','K']},
+    {answer:'T', options:['D','F','T','L']},
+    {answer:'P', options:['P','Q','R','B']},
+    {answer:'R', options:['R','N','M','H']}
+  ];
+  var letterScores = [0,0,0,0,0]; // 0 or 1 per question
+
+  var lqGrid = root.querySelector('#lq-grid');
+  letterQs.forEach(function(q, qi){
+    var card = el('div','lq-card');
+    // Play button — speaks the letter but does NOT show it
+    var play = el('button','lq-play', '&#128266; Play Sound');
+    play.type = 'button';
+    play.addEventListener('click', function(){ speak(q.answer); });
+    if(!ttsOK){ play.textContent = 'Sound ' + (qi+1); }
+    card.appendChild(play);
+    // Option buttons
+    var opts = el('div','lq-opts');
+    // Shuffle display order each time
+    var shuffled = q.options.slice().sort(function(){ return Math.random()-.5; });
+    shuffled.forEach(function(opt){
+      var ob = el('button','lq-opt', opt);
+      ob.type = 'button';
+      ob.addEventListener('click', function(){
+        if(card.classList.contains('done')) return;
+        card.classList.add('done');
+        var fb = card.querySelector('.lq-fb');
+        if(opt === q.answer){
+          ob.classList.add('lq-correct');
+          card.classList.add('correct');
+          fb.className = 'lq-fb ok'; fb.textContent = '\u2713 Correct!';
+          letterScores[qi] = 1;
+        } else {
+          ob.classList.add('lq-wrong');
+          card.classList.add('wrong');
+          fb.className = 'lq-fb no'; fb.textContent = 'It was: ' + q.answer;
+          // Highlight the correct one
+          card.querySelectorAll('.lq-opt').forEach(function(b){
+            if(b.textContent === q.answer) b.classList.add('lq-correct');
+          });
+        }
+        card.querySelectorAll('.lq-opt').forEach(function(b){ b.disabled = true; });
+      });
+      opts.appendChild(ob);
+    });
+    card.appendChild(opts);
+    card.appendChild(el('div','lq-fb'));
+    lqGrid.appendChild(card);
+  });
+
+  /* ============================================================
+     PART A — Section 2: Say the word (voice auto-score)
+     Scoring: 4 words x 0.25 = 1 mark
+  ============================================================ */
+  var wordList = ['cat','school','teacher','garden'];
+  var wordScores = [0,0,0,0]; // 0 or 1 per word
+
+  var wordGrid = root.querySelector('#word-grid');
+  wordList.forEach(function(w, wi){
+    var card = el('div','wcard');
+    card.appendChild(el('div','wtext', w));
+    var mark = el('div','wmark', '\u2713 +1 mark');
+    card.appendChild(mark);
+    var vfb = el('div','vfb');
+    if(voiceOK){
+      var mic = el('button','speak-btn', '&#127908; Say it');
+      mic.type = 'button';
+      mic.addEventListener('click', function(){
+        listenAndScore(w, mic, vfb, function(ok){
+          if(ok && wordScores[wi] === 0){
+            wordScores[wi] = 1;
+            card.classList.add('scored');
+          }
+        });
+      });
+      card.appendChild(mic);
+    } else {
+      // Firefox fallback: manual tick
+      var ffLine = el('label','ff-check');
+      var cb = document.createElement('input');
+      cb.type = 'checkbox'; cb.className = 'word-ff-check';
+      cb.addEventListener('change', function(){ wordScores[wi] = cb.checked ? 1 : 0; if(cb.checked) card.classList.add('scored'); else card.classList.remove('scored'); });
+      ffLine.appendChild(cb);
+      ffLine.appendChild(document.createTextNode('I said it'));
+      card.appendChild(ffLine);
+    }
+    card.appendChild(vfb);
+    wordGrid.appendChild(card);
+  });
+
+  /* ============================================================
+     PART A — Section 3: Picture Matching (auto-score)
+     Scoring: 4 pairs x 0.5 = 2 marks
+  ============================================================ */
+  var pairs = [
+    {key:'apple', word:'Apple', emoji:'&#127822;'},
+    {key:'ball',  word:'Ball',  emoji:'&#9917;'},
+    {key:'tree',  word:'Tree',  emoji:'&#127795;'},
+    {key:'book',  word:'Book',  emoji:'&#128214;'}
+  ];
+  var emojiOrder = [pairs[2], pairs[0], pairs[3], pairs[1]];
+  var selectedWordBtn = null, selectedKey = null;
+
+  var matchWords = root.querySelector('#match-words');
+  var matchEmojis = root.querySelector('#match-emojis');
+
+  pairs.forEach(function(p){
+    var b = el('button','mbtn', p.word);
+    b.type = 'button'; b.setAttribute('data-key', p.key);
+    b.addEventListener('click', function(){
+      if(b.classList.contains('mcorrect')) return;
+      if(selectedWordBtn) selectedWordBtn.classList.remove('selected');
+      selectedWordBtn = b; selectedKey = p.key;
+      b.classList.add('selected');
+    });
+    matchWords.appendChild(b);
+  });
+
+  emojiOrder.forEach(function(p){
+    var b = el('button','mbtn emoji', p.emoji);
+    b.type = 'button'; b.setAttribute('data-key', p.key);
+    b.addEventListener('click', function(){
+      if(b.classList.contains('mcorrect')) return;
+      if(!selectedWordBtn) return;
+      if(p.key === selectedKey){
+        b.classList.add('mcorrect');
+        selectedWordBtn.classList.add('mcorrect');
+        selectedWordBtn.classList.remove('selected');
+        selectedWordBtn = null; selectedKey = null;
+      } else {
+        b.classList.add('mwrong');
+        setTimeout(function(){ b.classList.remove('mwrong'); }, 500);
+        selectedWordBtn.classList.remove('selected');
+        selectedWordBtn = null; selectedKey = null;
+      }
+    });
+    matchEmojis.appendChild(b);
+  });
+
+  /* ============================================================
+     PART B — Sentence Reading (voice auto-score, no checkbox)
+     Scoring: 5 sentences x 1 = 5 marks
+     Firefox fallback: manual tick
+  ============================================================ */
+  var sentenceList = [
+    'I am a student.',
+    'The sun rises in the east.',
+    'My school is very big.',
+    'We play football every day.',
+    'The bird is sitting on the tree.'
+  ];
+  var sentScores = [0,0,0,0,0]; // 0 or 1 per sentence
+
+  var sentGrid = root.querySelector('#sent-grid');
+  sentenceList.forEach(function(s, si){
+    var card = el('div','scard');
+    card.appendChild(el('div','stext', s));
+    var srow = el('div','srow');
+    var smark = el('span','smark', '\u2713 +1 mark');
+    srow.appendChild(smark);
+    var vfb = el('div','vfb');
+    if(voiceOK){
+      var mic = el('button','speak-btn', '&#127908; Read aloud');
+      mic.type = 'button';
+      mic.addEventListener('click', function(){
+        listenAndScore(s, mic, vfb, function(ok){
+          if(ok && sentScores[si] === 0){
+            sentScores[si] = 1;
+            card.classList.add('scored');
+          }
+        });
+      });
+      srow.appendChild(mic);
+    } else {
+      // Firefox fallback
+      var ffLine = el('label','ff-check');
+      var cb = document.createElement('input');
+      cb.type = 'checkbox'; cb.className = 'sent-ff-check';
+      cb.addEventListener('change', function(){
+        sentScores[si] = cb.checked ? 1 : 0;
+        if(cb.checked) card.classList.add('scored'); else card.classList.remove('scored');
+      });
+      ffLine.appendChild(cb);
+      ffLine.appendChild(document.createTextNode('I read it correctly'));
+      srow.appendChild(ffLine);
+    }
+    card.appendChild(srow);
+    card.appendChild(vfb);
+    sentGrid.appendChild(card);
+  });
+
+  /* ============================================================
+     PART C — Reading Comprehension (auto-graded typed answers)
+     Scoring: 5 questions x 1 = 5 marks
+  ============================================================ */
+  var passageWords = 'ravi has a pet dog its name is tommy tommy likes milk and biscuits plays with every evening'.split(' ');
+  var compQs = [
+    {q:"What is Ravi's pet?",          hint:'dog',              check:function(v){ return v.indexOf('dog')!==-1; }},
+    {q:"What is the dog's name?",      hint:'Tommy',            check:function(v){ return v.indexOf('tommy')!==-1; }},
+    {q:"What does Tommy like?",        hint:'milk / biscuits',  check:function(v){ return v.indexOf('milk')!==-1||v.indexOf('biscuit')!==-1; }},
+    {q:"When does Ravi play?",         hint:'evening',          check:function(v){ return v.indexOf('evening')!==-1; }},
+    {q:"Write one word from the passage.", hint:'any word in passage', check:function(v){ return passageWords.indexOf(v.trim())!==-1; }}
+  ];
+  var compScores = [0,0,0,0,0];
+
+  var compGrid = root.querySelector('#comp-grid');
+  compQs.forEach(function(item, ci){
+    var box = el('div','qline');
+    box.appendChild(el('label',null, (ci+1) + '. ' + item.q));
+    var inp = document.createElement('input');
+    inp.type = 'text'; inp.className = 'cinput'; inp.setAttribute('data-idx', ci);
+    box.appendChild(inp);
+    var fb = el('div','cfb'); fb.id = 'cfb-'+ci;
+    box.appendChild(fb);
+    compGrid.appendChild(box);
+  });
+
+  /* ============================================================
+     PART D — Writing (AI grammar/spelling check)
+     Scoring: completion-based, 5 marks
+  ============================================================ */
+  var fiveWordsWrap = root.querySelector('#five-words');
+  for(var i=0;i<5;i++){
+    var wi = document.createElement('input');
+    wi.type = 'text'; wi.className = 'fword'; wi.placeholder = 'Word '+(i+1);
+    fiveWordsWrap.appendChild(wi);
+  }
+
+  var threeSentsWrap = root.querySelector('#three-sents');
+  for(var j=0;j<3;j++){
+    (function(idx){
+      var row = el('div','wsrow');
+      var sinp = document.createElement('input');
+      sinp.type = 'text'; sinp.className = 'wsent';
+      sinp.placeholder = 'Sentence '+(idx+1)+' about yourself';
+      row.appendChild(sinp);
+      var checkBtn = el('button','checkbtn', '&#129302; Check my writing');
+      checkBtn.type = 'button';
+      var wsfb = el('div','wsfb');
+      checkBtn.addEventListener('click', function(){
+        var txt = sinp.value.trim();
+        if(!txt){ wsfb.className='wsfb'; wsfb.textContent=''; return; }
+        checkBtn.disabled = true; checkBtn.innerHTML = 'Checking&hellip;';
+        wsfb.className = 'wsfb show'; wsfb.textContent = 'Checking\u2026';
+        fetch('https://api.anthropic.com/v1/messages',{
+          method:'POST',
+          headers:{
+            'Content-Type':'application/json',
+            'anthropic-version':'2023-06-01',
+            'anthropic-dangerous-direct-browser-access':'true'
+          },
+          body: JSON.stringify({
+            model:'claude-sonnet-4-6', max_tokens:150,
+            system:'You are a kind English teacher for Class 6-8 students in India. Check ONLY spelling and grammar of the student sentence. If correct, say: "Well done! Your sentence is correct." If there is a mistake, say it kindly in one sentence: "Good try! The correct way is: [corrected sentence]. [one short tip]." Keep it very simple. No lengthy explanations.',
+            messages:[{role:'user', content:'Student sentence: "'+txt+'"'}]
+          })
+        })
+        .then(function(r){ return r.json(); })
+        .then(function(d){
+          var reply = (d.content&&d.content[0]&&d.content[0].text) ? d.content[0].text : 'Could not check right now.';
+          wsfb.textContent = reply;
+          checkBtn.disabled = false; checkBtn.innerHTML = '&#129302; Check again';
+        })
+        .catch(function(){
+          wsfb.textContent = 'No internet connection. Check your network and try again.';
+          checkBtn.disabled = false; checkBtn.innerHTML = '&#129302; Check my writing';
+        });
+      });
+      row.appendChild(checkBtn);
+      row.appendChild(wsfb);
+      threeSentsWrap.appendChild(row);
+    })(j);
+  }
+
+  /* ============================================================
+     Progress dots
+  ============================================================ */
+  function markDot(letter){
+    var d = root.querySelector('.dot[data-dot="'+letter+'"]');
+    if(d) d.classList.add('done');
+  }
+  root.querySelector('#partA').addEventListener('click', function(){ markDot('A'); }, true);
+  root.querySelector('#partB').addEventListener('click', function(){ markDot('B'); }, true);
+  root.querySelector('#partC').addEventListener('input', function(){ markDot('C'); }, true);
+  root.querySelector('#partD').addEventListener('input', function(){ markDot('D'); }, true);
+
+  /* ============================================================
+     Google Sheets score tracking (optional)
+     Paste your Apps Script /exec URL below to enable.
+  ============================================================ */
+  var SHEET_URL = 'PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
+  function trackScore(data){
+    if(!SHEET_URL || SHEET_URL.indexOf('PASTE_YOUR')!==-1) return;
+    try{
+      fetch(SHEET_URL,{
+        method:'POST', mode:'no-cors',
+        headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body: JSON.stringify({
+          name:data.name, cls:data.cls, school:data.school,
+          scoreA:data.scoreA, scoreB:data.scoreB, scoreC:data.scoreC, scoreD:data.scoreD,
+          total:data.total, stage:data.stage
+        })
+      });
+    }catch(e){}
+  }
+
+  function rnd1(n){ return Math.round(n*10)/10; }
+
+  var lastReport = null;
+
+  /* ============================================================
+     SUBMIT & CALCULATE
+  ============================================================ */
+  root.querySelector('#eq-calc').addEventListener('click', function(){
+
+    // Part A
+    var correctLetters = letterScores.reduce(function(a,b){ return a+b; }, 0); // /5 → 2 marks
+    var correctWords   = wordScores.reduce(function(a,b){ return a+b; }, 0);   // /4 → 1 mark
+    var correctMatches = root.querySelectorAll('#match-words .mcorrect').length; // /4 → 2 marks
+    var scoreA = rnd1((correctLetters/5)*2 + (correctWords/4)*1 + (correctMatches/4)*2);
+
+    // Part B
+    var scoreB = sentScores.reduce(function(a,b){ return a+b; }, 0);
+
+    // Part C — check answers now
+    var scoreC = 0;
+    var compDetail = [];
+    root.querySelectorAll('.cinput').forEach(function(inp){
+      var ci = parseInt(inp.getAttribute('data-idx'),10);
+      var raw = inp.value.trim();
+      var v = raw.toLowerCase();
+      var fb = root.querySelector('#cfb-'+ci);
+      var correct = v.length>0 && compQs[ci].check(v);
+      if(!v){ fb.className='cfb'; fb.textContent=''; }
+      else if(correct){ scoreC++; fb.className='cfb ok'; fb.textContent='\u2713 Correct!'; }
+      else { fb.className='cfb no'; fb.textContent='Try again \u2014 re-read the passage.'; }
+      compDetail.push({q:compQs[ci].q, answer:raw, correct:correct, hint:compQs[ci].hint});
+    });
+
+    // Part D — completion-based
+    var fiveWords = [], wordsFilled = 0;
+    root.querySelectorAll('.fword').forEach(function(i){ fiveWords.push(i.value.trim()); if(i.value.trim()) wordsFilled++; });
+    var threeSents = [], sentsFilled = 0;
+    root.querySelectorAll('.wsent').forEach(function(i){ threeSents.push(i.value.trim()); if(i.value.trim()) sentsFilled++; });
+    var scoreD = rnd1((wordsFilled/5)*2.5 + (sentsFilled/3)*2.5);
+
+    var total = Math.min(20, Math.round(scoreA + scoreB + scoreC + scoreD));
+
+    var stage, emoji, msg;
+    if(total<=5){   stage='Beginner';           emoji='&#127792;'; msg='Every reader starts with a seed. Keep practising letters and words a little every day \u2014 you will grow fast!'; }
+    else if(total<=10){ stage='Basic';           emoji='&#127793;'; msg='You are sprouting up nicely! Practise reading sentences aloud to your teacher or a family member this week.'; }
+    else if(total<=15){ stage='Developing';      emoji='&#127807;'; msg='You are branching out well \u2014 your reading and writing are growing strong. A little more comprehension practice will help.'; }
+    else {              stage='Independent Reader'; emoji='&#127795;'; msg='Wonderful! You read and write with confidence. Keep reading new stories to grow even taller!'; }
+
+    var studentName  = root.querySelector('#eq-name').value.trim();
+    var studentClass = root.querySelector('#eq-class').value.trim();
+    var studentSchool= root.querySelector('#eq-school').value.trim();
+    var today = new Date();
+    var dateStr = today.getDate()+'/'+(today.getMonth()+1)+'/'+today.getFullYear();
+
+    root.querySelector('#r-emoji').innerHTML = emoji;
+    root.querySelector('#r-name').textContent = studentName ? 'Well done, '+studentName+'!' : 'Well done!';
+    root.querySelector('#r-score').textContent = 'Score: '+total+' / 20';
+    root.querySelector('#r-stage').textContent = stage;
+    root.querySelector('#r-msg').textContent = msg;
+    root.querySelector('#eq-result').style.display = 'block';
+    markDot('A'); markDot('B'); markDot('C'); markDot('D');
+
+    // Collect letter/word/sentence detail for PDF
+    var lettersDetail = letterQs.map(function(q,i){ return {answer:q.answer, scored:letterScores[i]===1}; });
+    var wordsDetail   = wordList.map(function(w,i){ return {word:w, scored:wordScores[i]===1}; });
+    var matchedWords  = [];
+    root.querySelectorAll('#match-words .mcorrect').forEach(function(b){ matchedWords.push(b.textContent); });
+    var sentsDetail   = sentenceList.map(function(s,i){ return {text:s, scored:sentScores[i]===1}; });
+
+    lastReport = {
+      name:studentName, cls:studentClass, school:studentSchool, dateStr:dateStr,
+      scoreA:scoreA, scoreB:scoreB, scoreC:scoreC, scoreD:scoreD, total:total,
+      stage:stage, msg:msg,
+      lettersDetail:lettersDetail, wordsDetail:wordsDetail, matchedWords:matchedWords,
+      sentsDetail:sentsDetail, compDetail:compDetail,
+      fiveWords:fiveWords, threeSents:threeSents
+    };
+
+    trackScore(lastReport);
+    root.querySelector('#eq-result').scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  /* ============================================================
+     PDF GENERATION (jsPDF, single page A4)
+  ============================================================ */
+  function generatePDF(data){
+    var JSPDF = (window.jspdf&&window.jspdf.jsPDF) ? window.jspdf.jsPDF : null;
+    if(!JSPDF){ alert('PDF library not loaded. Please check your internet connection.'); return; }
+    var doc = new JSPDF({unit:'pt', format:'a4'});
+    var W = doc.internal.pageSize.getWidth();
+    var navy=[27,42,74], gold=[201,162,39], green=[47,111,78], rust=[179,70,28], ink=[35,35,35], gray=[120,112,92];
+    var mx = 40, y = 36;
+
+    function bodyText(text, opts){
+      opts = opts || {};
+      var size=opts.size||9.5, bold=opts.bold, color=opts.color||ink, indent=opts.indent||0;
+      var lh = size*1.15;
+      doc.setFont('helvetica', bold?'bold':'normal'); doc.setFontSize(size); doc.setTextColor(color[0],color[1],color[2]);
+      var lines = doc.splitTextToSize(text, W-mx*2-indent);
+      doc.text(lines, mx+indent, y);
+      y += lines.length*lh;
+    }
+    function rule(){ doc.setDrawColor(gold[0],gold[1],gold[2]); doc.setLineWidth(1); doc.line(mx,y,W-mx,y); y+=8; }
+
+    // Header
+    doc.setFont('helvetica','bold'); doc.setFontSize(16); doc.setTextColor(navy[0],navy[1],navy[2]);
+    doc.text('THIRAN English Diagnostic Assessment', mx, y); y+=16;
+    doc.setFont('helvetica','normal'); doc.setFontSize(9); doc.setTextColor(gray[0],gray[1],gray[2]);
+    doc.text('English Teachers Hub Theni  |  englishteacherhub.blogspot.com', mx, y); y+=12;
+    rule();
+
+    // Student info
+    doc.setFontSize(10); doc.setTextColor(ink[0],ink[1],ink[2]);
+    doc.setFont('helvetica','bold'); doc.text('Name:', mx, y);
+    doc.setFont('helvetica','normal'); doc.text(data.name||'-', mx+38, y);
+    doc.setFont('helvetica','bold'); doc.text('Class:', mx+220, y);
+    doc.setFont('helvetica','normal'); doc.text(data.cls||'-', mx+256, y);
+    doc.setFont('helvetica','bold'); doc.text('Date:', mx+400, y);
+    doc.setFont('helvetica','normal'); doc.text(data.dateStr, mx+430, y);
+    y+=13;
+    doc.setFont('helvetica','bold'); doc.text('School:', mx, y);
+    doc.setFont('helvetica','normal'); doc.text(data.school||'-', mx+42, y);
+    y+=18;
+
+    // Score table
+    var tw = W-mx*2;
+    doc.setFillColor(navy[0],navy[1],navy[2]); doc.rect(mx,y,tw,17,'F');
+    doc.setTextColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(9.5);
+    doc.text('Part',mx+8,y+12); doc.text('Skill',mx+55,y+12);
+    doc.text('Marks',mx+tw-110,y+12); doc.text('Out of',mx+tw-50,y+12);
+    y+=17;
+    [['A','Letter & Word Recognition',data.scoreA,5],['B','Sentence Reading',data.scoreB,5],
+     ['C','Reading Comprehension',data.scoreC,5],['D','Writing Skill',data.scoreD,5]
+    ].forEach(function(r,i){
+      if(i%2===1){ doc.setFillColor(251,247,238); doc.rect(mx,y,tw,15,'F'); }
+      doc.setTextColor(ink[0],ink[1],ink[2]); doc.setFont('helvetica','normal'); doc.setFontSize(9.5);
+      doc.text(String(r[0]),mx+8,y+11); doc.text(r[1],mx+55,y+11);
+      doc.text(String(r[2]),mx+tw-110,y+11); doc.text(String(r[3]),mx+tw-50,y+11);
+      doc.setDrawColor(225,219,196); doc.line(mx,y+15,mx+tw,y+15); y+=15;
+    });
+    doc.setFont('helvetica','bold'); doc.setFontSize(10); doc.setTextColor(navy[0],navy[1],navy[2]);
+    doc.text('Total',mx+55,y+12); doc.text(String(data.total),mx+tw-110,y+12); doc.text('20',mx+tw-50,y+12);
+    y+=20;
+
+    // Reading level
+    doc.setFontSize(11.5); doc.text('Reading Level: '+data.stage, mx, y); y+=13;
+    bodyText(data.msg, {size:9, color:gray}); y+=6;
+
+    // Detailed analysis
+    doc.setFont('helvetica','bold'); doc.setFontSize(12); doc.setTextColor(navy[0],navy[1],navy[2]);
+    doc.text('Detailed Answer Analysis', mx, y); y+=11;
+    rule();
+
+    bodyText('Part A - Letter Identification', {bold:true, size:10, color:navy}); y+=1;
+    data.lettersDetail.forEach(function(l){
+      bodyText((l.scored?'[X] ':'[ ] ')+'Letter: '+l.answer+'  - '+(l.scored?'Correct':'Incorrect'), {size:9, color:l.scored?green:rust});
+    });
+    y+=3;
+    bodyText('Word Pronunciation', {bold:true, size:9.5, color:navy}); y+=1;
+    data.wordsDetail.forEach(function(w){
+      bodyText((w.scored?'[X] ':'[ ] ')+w.word+'  - '+(w.scored?'Pronounced correctly':'Not yet correct'), {size:9, color:w.scored?green:rust});
+    });
+    y+=3;
+    bodyText('Picture Matching - correctly matched: '+(data.matchedWords.length?data.matchedWords.join(', '):'none')+' ('+data.matchedWords.length+'/4)', {size:9});
+    y+=5;
+
+    bodyText('Part B - Sentence Reading', {bold:true, size:10, color:navy}); y+=1;
+    data.sentsDetail.forEach(function(s){
+      bodyText((s.scored?'[X] ':'[ ] ')+s.text, {size:9, color:s.scored?green:ink});
+    });
+    y+=5;
+
+    bodyText('Part C - Reading Comprehension', {bold:true, size:10, color:navy}); y+=1;
+    data.compDetail.forEach(function(item,ci){
+      bodyText((ci+1)+'. '+item.q, {bold:true, size:9.5});
+      bodyText('Answer: '+(item.answer||'(not attempted)'), {size:9, indent:8});
+      if(item.answer){
+        bodyText(item.correct?'Correct':'Incorrect (Expected: '+item.hint+')', {size:9, indent:8, bold:true, color:item.correct?green:rust});
+      }
+      y+=1;
+    });
+    y+=5;
+
+    bodyText('Part D - Writing Skill', {bold:true, size:10, color:navy}); y+=1;
+    bodyText('Five words: '+(data.fiveWords.filter(Boolean).join(', ')||'(none written)'), {size:9});
+    data.threeSents.forEach(function(s,i){
+      bodyText((i+1)+'. '+(s||'(not attempted)'), {size:9, indent:8});
+    });
+
+    y+=10;
+    doc.setDrawColor(200,200,200); doc.line(mx,y,W-mx,y); y+=11;
+    doc.setFont('helvetica','italic'); doc.setFontSize(8.5); doc.setTextColor(gray[0],gray[1],gray[2]);
+    doc.text('T.S. Ramachandran, ELT, GHSS Erasakkanayakanur, Theni District  |  englishteacherhub.blogspot.com', mx, y);
+
+    var fname = 'THIRAN_Report_'+(data.name?data.name.replace(/[^a-zA-Z0-9]+/g,'_'):'Student')+'.pdf';
+    doc.save(fname);
+  }
+
+  root.querySelector('#eq-pdf').addEventListener('click', function(){
+    if(!lastReport) return;
+    var btn = this; btn.disabled = true; btn.innerHTML = 'Generating&hellip;';
+    setTimeout(function(){ generatePDF(lastReport); btn.innerHTML = '&#11015;&#65039; Download Full Report (PDF)'; btn.disabled = false; }, 30);
+  });
+
+})();
+</script>
+</body>
+</html>
